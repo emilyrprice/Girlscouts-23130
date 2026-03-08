@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troop Hub 🍪</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a4f;
+    --green-light: #40916c;
+    --green-pale: #d8f3dc;
+    --gold: #e9c46a;
+    --gold-deep: #c9a227;
+    --cream: #fefae0;
+    --brown: #5c3d2e;
+    --white: #ffffff;
+    --leaf: #52b788;
+    --sky: #74c69d;
+    --shadow: rgba(44,106,79,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--brown);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--green);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,.18);
+  }
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.55rem;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -.5px;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .logo span { color: var(--white); font-weight: 300; }
+  nav { display: flex; gap: .25rem; }
+  nav button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.7);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    font-weight: 500;
+    padding: .45rem .9rem;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all .18s;
+    letter-spacing: .01em;
+  }
+  nav button:hover, nav button.active {
+    background: rgba(255,255,255,.15);
+    color: var(--white);
+  }
+  nav button.active { background: var(--gold); color: var(--green); font-weight: 600; }
+
+  /* ── MAIN ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  /* ── PAGE TITLE ── */
+  .page-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .page-hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1.1;
+  }
+  .page-hero p { font-size: .95rem; color: #6b6b6b; margin-top: .3rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 1.6rem;
+    box-shadow: 0 2px 18px var(--shadow);
+    margin-bottom: 1.4rem;
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+
+  /* ── GRID ── */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  @media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr;}}
+
+  /* ── STAT PILLS ── */
+  .stat-row { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .stat-pill {
+    background: var(--green-pale);
+    border-radius: 14px;
+    padding: .8rem 1.3rem;
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+  .stat-pill .num {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-pill .lbl { font-size: .78rem; color: var(--green-light); margin-top: .2rem; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── PROGRESS BAR ── */
+  .prog-wrap { margin-bottom: 1.1rem; }
+  .prog-label { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: .4rem; font-weight: 500; }
+  .prog-track { height: 12px; background: var(--green-pale); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--green-light), var(--leaf)); border-radius: 99px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+  .prog-fill.gold { background: linear-gradient(90deg, var(--gold-deep), var(--gold)); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .55rem 1.2rem;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: all .18s;
+  }
+  .btn-green { background: var(--green); color: var(--white); }
+  .btn-green:hover { background: var(--green-light); transform: translateY(-1px); box-shadow: 0 4px 12px var(--shadow); }
+  .btn-gold { background: var(--gold); color: var(--green); }
+  .btn-gold:hover { background: var(--gold-deep); color: var(--white); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--green); border: 2px solid var(--green-pale); }
+  .btn-outline:hover { border-color: var(--green); background: var(--green-pale); }
+  .btn-sm { padding: .35rem .85rem; font-size: .8rem; }
+  .btn-danger { background: #fee2e2; color: #b91c1c; }
+  .btn-danger:hover { background: #fca5a5; }
+
+  /* ── FORM ELEMENTS ── */
+  input, textarea, select {
+    width: 100%;
+    padding: .6rem .9rem;
+    border: 2px solid var(--green-pale);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    color: var(--brown);
+    background: var(--cream);
+    transition: border-color .15s;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--green-light); background: var(--white); }
+  label { font-size: .83rem; font-weight: 600; color: var(--green); display: block; margin-bottom: .3rem; }
+  .field { margin-bottom: .9rem; }
+
+  /* ── TAGS / BADGES ── */
+  .tag {
+    display: inline-block;
+    padding: .2rem .65rem;
+    border-radius: 99px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .tag-green { background: var(--green-pale); color: var(--green); }
+  .tag-gold { background: #fef9c3; color: #92400e; }
+  .tag-pink { background: #fce7f3; color: #9d174d; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+
+  /* ── LIST ITEMS ── */
+  .list-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 0;
+    border-bottom: 1px solid var(--green-pale);
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item .icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    background: var(--green-pale);
+  }
+  .list-item .info { flex: 1; }
+  .list-item .info strong { font-size: .9rem; display: block; }
+  .list-item .info small { color: #888; font-size: .78rem; }
+
+  /* ── MODAL ── */
+  .modal-bg {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    animation: popIn .2s ease;
+  }
+  @keyframes popIn { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
+  .modal-header h2 { font-family: 'Fraunces', serif; font-size: 1.4rem; color: var(--green); }
+  .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #aaa; line-height: 1; }
+  .modal-close:hover { color: var(--brown); }
+
+  /* ── ANNOUNCEMENT CARD ── */
+  .announce-card {
+    border-left: 4px solid var(--gold);
+    background: linear-gradient(135deg, #fefae0, #fff);
+    padding: 1rem 1.2rem;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: .9rem;
+  }
+  .announce-card .a-meta { font-size: .75rem; color: #999; margin-bottom: .25rem; }
+  .announce-card .a-title { font-weight: 700; color: var(--brown); font-size: .95rem; }
+  .announce-card .a-body { font-size: .85rem; color: #666; margin-top: .3rem; }
+
+  /* ── VOLUNTEER SLOT ── */
+  .vol-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .7rem .9rem;
+    background: var(--green-pale);
+    border-radius: 12px;
+    margin-bottom: .7rem;
+  }
+  .vol-slot .slot-info strong { font-size: .9rem; display: block; }
+  .vol-slot .slot-info small { color: var(--green-light); font-size: .78rem; }
+  .vol-slot .slot-avatars { display: flex; gap: -4px; }
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--green);
+    color: var(--white);
+    font-size: .72rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--white);
+    margin-left: -6px;
+  }
+  .avatar:first-child { margin-left: 0; }
+
+  /* ── MEETING CARD ── */
+  .meeting-card {
+    border: 2px solid var(--green-pale);
+    border-radius: 14px;
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+    transition: box-shadow .15s;
+  }
+  .meeting-card:hover { box-shadow: 0 4px 18px var(--shadow); }
+  .meeting-card .m-date {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--green);
+  }
+  .meeting-card .m-title { font-weight: 600; font-size: .95rem; margin: .2rem 0; }
+  .meeting-card .m-goals { margin-top: .6rem; }
+  .goal-chip {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green);
+    padding: .18rem .6rem;
+    border-radius: 99px;
+    font-size: .75rem;
+    font-weight: 500;
+    margin: .15rem .15rem 0 0;
+  }
+
+  /* ── TABS ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--green);
+    color: var(--white);
+    padding: .75rem 1.5rem;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: .9rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    transition: transform .3s ease;
+    z-index: 300;
+    pointer-events: none;
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── CHECKBOX ── */
+  .check-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; cursor: pointer; }
+  .check-row input[type=checkbox] { width: auto; accent-color: var(--green); }
+
+  /* ── DIVIDER ── */
+  hr { border: none; border-top: 2px solid var(--green-pale); margin: 1.2rem 0; }
+
+  .flex-end { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+  .empty { text-align: center; color: #bbb; padding: 2rem; font-style: italic; }
+
+  /* ── AGENDA TIMELINE ── */
+  .agenda-timeline { display: flex; flex-direction: column; }
+  .agenda-row { display: flex; gap: 0; align-items: flex-start; }
+  .agenda-time { width: 46px; font-size: .75rem; font-weight: 700; color: var(--green-light); padding-top: 2px; flex-shrink: 0; font-family: 'DM Sans', sans-serif; }
+  .agenda-dot-col { display: flex; flex-direction: column; align-items: center; width: 22px; flex-shrink: 0; }
+  .agenda-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 4px; }
+  .agenda-line { width: 2px; background: var(--green-pale); flex: 1; min-height: 16px; margin: 2px 0; }
+  .agenda-content { flex: 1; padding-bottom: .9rem; padding-left: .5rem; }
+  .agenda-item-title { font-size: .88rem; font-weight: 600; color: var(--brown); }
+  .agenda-item-detail { font-size: .80rem; color: #777; margin-top: .15rem; line-height: 1.4; }
+  .agenda-dur { display: inline-block; background: var(--green-pale); color: var(--green); font-size: .7rem; padding: .05rem .4rem; border-radius: 99px; font-weight: 500; margin-left: .3rem; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍀 Troop Hub <span>for Girl Scouts</span></div>
+  <nav>
+    <button class="active" onclick="showTab('dashboard')">🏠 Dashboard</button>
+    <button onclick="showTab('fundraising')">🍪 Fundraising</button>
+    <button onclick="showTab('volunteer')">🙋 Volunteer</button>
+    <button onclick="showTab('meetings')">📅 Meetings</button>
+    <button onclick="showTab('announce')">📢 Updates</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ── DASHBOARD ── -->
+  <section id="dashboard" class="section active">
+    <div class="page-hero">
+      <div>
+        <h1>Welcome back! 🌟</h1>
+        <p>Here's what's happening with your troop this week.</p>
+      </div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="showTab('fundraising')">🍪 Log Sales</button>
+        <button class="btn btn-outline" onclick="showTab('volunteer')">🙋 Sign Up</button>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-pill"><div class="num" id="dash-sales">$0</div><div class="lbl">Raised This Season</div></div>
+      <div class="stat-pill"><div class="num" id="dash-goal-pct">0%</div><div class="lbl">Fundraising Goal</div></div>
+      <div class="stat-pill"><div class="num" id="dash-volunteers">0</div><div class="lbl">Volunteer Slots Filled</div></div>
+      <div class="stat-pill"><div class="num" id="dash-meetings">0</div><div class="lbl">Meetings Planned</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">🍪 Fundraising Progress</div>
+        <div id="dash-prog-wrap" class="prog-wrap">
+          <div class="prog-label"><span>Cookie Sales</span><span id="dash-prog-lbl">$0 / $1,000</span></div>
+          <div class="prog-track"><div class="prog-fill gold" id="dash-prog-fill" style="width:0%"></div></div>
+        </div>
+        <button class="btn btn-gold btn-sm" onclick="showTab('fundraising')">View Details →</button>
+      </div>
+      <div class="card">
+        <div class="card-title">📅 Next Meeting</div>
+        <div id="dash-next-meeting"><div class="empty">No meetings planned yet.</div></div>
+        <button class="btn btn-outline btn-sm" onclick="showTab('meetings')" style="margin-top:.8rem">Plan a Meeting →</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">📢 Latest Announcement</div>
+        <div id="dash-announce"><div class="empty">No announcements yet.</div></div>
+        <button class="btn btn-outline btn-sm" onclick="showTab('announce')" style="margin-top:.8rem">See All →</button>
+      </div>
+      <div class="card">
+        <div class="card-title">🙋 Open Volunteer Slots</div>
+        <div id="dash-volunteer"><div class="empty">No open slots right now.</div></div>
+        <button class="btn btn-outline btn-sm" onclick="showTab('volunteer')" style="margin-top:.8rem">View All →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FUNDRAISING ── -->
+  <section id="fundraising" class="section">
+    <div class="page-hero">
+      <div><h1>🍪 Fundraising Tracker</h1><p>Track cookie sales and fundraising goals.</p></div>
+      <button class="btn btn-gold" onclick="openModal('modal-sale')">+ Log Sales</button>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-pill"><div class="num" id="f-total">$0</div><div class="lbl">Total Raised</div></div>
+      <div class="stat-pill"><div class="num" id="f-goal-pct">0%</div><div class="lbl">Goal Met</div></div>
+      <div class="stat-pill"><div class="num" id="f-boxes">0</div><div class="lbl">Boxes Sold</div></div>
+      <div class="stat-pill"><div class="num" id="f-scouts">0</div><div class="lbl">Scouts Selling</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📈 Season Goal</div>
+      <div class="field" style="display:flex;gap:1rem;align-items:flex-end;margin-bottom:1rem">
+        <div style="flex:1">
+          <label>Fundraising Goal ($)</label>
+          <input type="number" id="goal-input" value="1000" min="1">
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="updateGoal()" style="margin-bottom:2px">Update</button>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label"><span>Progress</span><span id="f-prog-lbl">$0 / $1,000</span></div>
+        <div class="prog-track"><div class="prog-fill gold" id="f-prog-fill" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏅 Scout Leaderboard</div>
+      <div id="leaderboard"><div class="empty">Log some sales to see the leaderboard!</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Sales Log</div>
+      <div id="sales-log"><div class="empty">No sales logged yet.</div></div>
+    </div>
+  </section>
+
+  <!-- ── VOLUNTEER ── -->
+  <section id="volunteer" class="section">
+    <div class="page-hero">
+      <div><h1>🙋 Volunteer Sign-Ups</h1><p>Manage opportunities and sign up to help.</p></div>
+      <button class="btn btn-green" onclick="openModal('modal-vol-create')">+ Create Slot</button>
+    </div>
+
+    <div id="vol-list"><div class="empty">No volunteer opportunities yet. Create one!</div></div>
+  </section>
+
+  <!-- ── MEETINGS ── -->
+  <section id="meetings" class="section">
+    <div class="page-hero">
+      <div><h1>📅 Meeting Planner</h1><p>Plan meetings with activities and learning goals.</p></div>
+      <button class="btn btn-green" onclick="openModal('modal-meeting')">+ Plan Meeting</button>
+    </div>
+
+    <div id="meeting-list"><div class="empty">No meetings planned yet.</div></div>
+  </section>
+
+  <!-- ── ANNOUNCEMENTS ── -->
+  <section id="announce" class="section">
+    <div class="page-hero">
+      <div><h1>📢 Troop Updates</h1><p>Share news and announcements with your troop.</p></div>
+      <button class="btn btn-green" onclick="openModal('modal-announce')">+ Post Update</button>
+    </div>
+
+    <div id="announce-list"><div class="empty">No announcements yet. Post the first one!</div></div>
+  </section>
+
+</main>
+
+<!-- ─── MODALS ─── -->
+
+<!-- Log Sale -->
+<div class="modal-bg" id="modal-sale">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🍪 Log Cookie Sales</h2>
+      <button class="modal-close" onclick="closeModal('modal-sale')">✕</button>
+    </div>
+    <div class="field"><label>Scout Name</label><input id="s-name" placeholder="e.g. Emma Johnson"></div>
+    <div class="field"><label>Cookie Type</label>
+      <select id="s-type">
+        <option>Thin Mints</option><option>Samoas</option><option>Tagalongs</option>
+        <option>Do-si-dos</option><option>Trefoils</option><option>Lemon-Ups</option><option>Other</option>
+      </select>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Boxes Sold</label><input type="number" id="s-boxes" placeholder="0" min="0"></div>
+      <div class="field"><label>Price per Box ($)</label><input type="number" id="s-price" value="5" min="1"></div>
+    </div>
+    <div class="field"><label>Notes (optional)</label><input id="s-notes" placeholder="e.g. neighborhood booth"></div>
+    <div class="flex-end">
+      <button class="btn btn-outline" onclick="closeModal('modal-sale')">Cancel</button>
+      <button class="btn btn-gold" onclick="logSale()">Log Sales 🍪</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Volunteer Slot -->
+<div class="modal-bg" id="modal-vol-create">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🙋 Create Volunteer Slot</h2>
+      <button class="modal-close" onclick="closeModal('modal-vol-create')">✕</button>
+    </div>
+    <div class="field"><label>Opportunity Title</label><input id="v-title" placeholder="e.g. Cookie Booth Helper"></div>
+    <div class="field"><label>Date & Time</label><input type="datetime-local" id="v-date"></div>
+    <div class="field"><label>Location</label><input id="v-loc" placeholder="e.g. Kroger on Main St."></div>
+    <div class="grid2">
+      <div class="field"><label>Slots Needed</label><input type="number" id="v-slots" value="2" min="1"></div>
+      <div class="field"><label>Role Type</label>
+        <select id="v-role">
+          <option>Parent Helper</option><option>Troop Leader</option><option>Scout</option><option>Any</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Description</label><textarea id="v-desc" rows="2" placeholder="What will volunteers do?"></textarea></div>
+    <div class="flex-end">
+      <button class="btn btn-outline" onclick="closeModal('modal-vol-create')">Cancel</button>
+      <button class="btn btn-green" onclick="createVolSlot()">Create Slot</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div class="modal-bg" id="modal-signup">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>✅ Sign Up to Volunteer</h2>
+      <button class="modal-close" onclick="closeModal('modal-signup')">✕</button>
+    </div>
+    <p style="font-size:.9rem;color:#666;margin-bottom:1rem" id="signup-desc"></p>
+    <div class="field"><label>Your Name</label><input id="signup-name" placeholder="e.g. Sarah Williams"></div>
+    <div class="field"><label>Role</label><input id="signup-role" placeholder="e.g. Parent, Leader"></div>
+    <div class="flex-end">
+      <button class="btn btn-outline" onclick="closeModal('modal-signup')">Cancel</button>
+      <button class="btn btn-green" onclick="confirmSignup()">Sign Me Up! 🙌</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plan Meeting -->
+<div class="modal-bg" id="modal-meeting">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📅 Plan a Meeting</h2>
+      <button class="modal-close" onclick="closeModal('modal-meeting')">✕</button>
+    </div>
+    <div class="field"><label>Meeting Title</label><input id="m-title" placeholder="e.g. Spring Craft Day"></div>
+    <div class="field"><label>Date & Time</label><input type="datetime-local" id="m-date"></div>
+    <div class="field"><label>Location</label><input id="m-loc" placeholder="e.g. Community Center Room B"></div>
+    <div class="field"><label>Learning Goals / Badge Work</label><input id="m-goals" placeholder="e.g. Cookie Entrepreneur, Art Explorer (comma-separated)"></div>
+    <div class="field"><label>Activities Planned</label><textarea id="m-activities" rows="3" placeholder="Describe what scouts will do..."></textarea></div>
+    <div class="field"><label>Items to Bring</label><input id="m-bring" placeholder="e.g. scissors, glue, snacks"></div>
+    <div class="flex-end">
+      <button class="btn btn-outline" onclick="closeModal('modal-meeting')">Cancel</button>
+      <button class="btn btn-green" onclick="saveMeeting()">Save Meeting 📅</button>
+    </div>
+  </div>
+</div>
+
+<!-- Post Announcement -->
+<div class="modal-bg" id="modal-announce">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📢 Post an Update</h2>
+      <button class="modal-close" onclick="closeModal('modal-announce')">✕</button>
+    </div>
+    <div class="field"><label>From</label><input id="a-from" placeholder="e.g. Troop Leader Mrs. Chen"></div>
+    <div class="field"><label>Title</label><input id="a-title" placeholder="e.g. Cookie Season Starts Friday!"></div>
+    <div class="field"><label>Message</label><textarea id="a-body" rows="4" placeholder="Write your announcement..."></textarea></div>
+    <div class="field"><label>Category</label>
+      <select id="a-cat">
+        <option>📢 General</option><option>🍪 Fundraising</option><option>📅 Meeting</option><option>🙋 Volunteer</option><option>🏅 Achievement</option>
+      </select>
+    </div>
+    <div class="flex-end">
+      <button class="btn btn-outline" onclick="closeModal('modal-announce')">Cancel</button>
+      <button class="btn btn-green" onclick="postAnnounce()">Post Update 📢</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast">✅ Done!</div>
+
+<script>
+// ── STATE ──
+const state = {
+  goal: 1000,
+  sales: [],
+  volunteers: [],
+  meetings: [],
+  announcements: [],
+  currentVolId: null,
+};
+
+// ── TAB NAVIGATION ──
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('onclick').includes(id));
+  });
+  refreshDashboard();
+}
+
+// ── MODAL ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) m.classList.remove('open'); });
+});
+
+// ── TOAST ──
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── FUNDRAISING ──
+function updateGoal() {
+  const v = parseFloat(document.getElementById('goal-input').value);
+  if(v > 0) { state.goal = v; renderFundraising(); toast('Goal updated!'); }
+}
+
+function logSale() {
+  const name = document.getElementById('s-name').value.trim();
+  const type = document.getElementById('s-type').value;
+  const boxes = parseInt(document.getElementById('s-boxes').value) || 0;
+  const price = parseFloat(document.getElementById('s-price').value) || 5;
+  const notes = document.getElementById('s-notes').value.trim();
+  if(!name || boxes < 1) { toast('⚠️ Please fill in name and boxes.'); return; }
+  state.sales.push({ name, type, boxes, price, notes, date: new Date().toLocaleDateString(), total: boxes * price });
+  ['s-name','s-notes','s-boxes'].forEach(id => document.getElementById(id).value = '');
+  closeModal('modal-sale');
+  renderFundraising();
+  refreshDashboard();
+  toast('🍪 Sales logged!');
+}
+
+function renderFundraising() {
+  const total = state.sales.reduce((a,s) => a + s.total, 0);
+  const boxes = state.sales.reduce((a,s) => a + s.boxes, 0);
+  const pct = Math.min(100, Math.round(total / state.goal * 100));
+  const scouts = [...new Set(state.sales.map(s=>s.name))].length;
+
+  document.getElementById('f-total').textContent = '$' + total.toLocaleString();
+  document.getElementById('f-goal-pct').textContent = pct + '%';
+  document.getElementById('f-boxes').textContent = boxes;
+  document.getElementById('f-scouts').textContent = scouts;
+  document.getElementById('f-prog-lbl').textContent = `$${total.toLocaleString()} / $${state.goal.toLocaleString()}`;
+  document.getElementById('f-prog-fill').style.width = pct + '%';
+
+  // Leaderboard
+  const lb = {};
+  state.sales.forEach(s => { lb[s.name] = (lb[s.name]||0) + s.total; });
+  const sorted = Object.entries(lb).sort((a,b)=>b[1]-a[1]);
+  const lbEl = document.getElementById('leaderboard');
+  if(sorted.length === 0) { lbEl.innerHTML = '<div class="empty">Log sales to see the leaderboard!</div>'; }
+  else {
+    const medals = ['🥇','🥈','🥉'];
+    lbEl.innerHTML = sorted.map(([name,tot],i) => `
+      <div class="list-item">
+        <div class="icon">${medals[i]||'🏅'}</div>
+        <div class="info"><strong>${name}</strong><small>$${tot.toLocaleString()} raised</small></div>
+        <span class="tag tag-gold">$${tot}</span>
+      </div>`).join('');
+  }
+
+  // Sales Log
+  const logEl = document.getElementById('sales-log');
+  if(state.sales.length === 0) { logEl.innerHTML = '<div class="empty">No sales yet.</div>'; }
+  else {
+    logEl.innerHTML = [...state.sales].reverse().map(s => `
+      <div class="list-item">
+        <div class="icon">🍪</div>
+        <div class="info"><strong>${s.name} — ${s.type}</strong><small>${s.boxes} boxes · ${s.date}${s.notes?' · '+s.notes:''}</small></div>
+        <span class="tag tag-green">$${s.total}</span>
+      </div>`).join('');
+  }
+}
+
+// ── VOLUNTEER ──
+function createVolSlot() {
+  const title = document.getElementById('v-title').value.trim();
+  const date = document.getElementById('v-date').value;
+  const loc = document.getElementById('v-loc').value.trim();
+  const slots = parseInt(document.getElementById('v-slots').value) || 1;
+  const role = document.getElementById('v-role').value;
+  const desc = document.getElementById('v-desc').value.trim();
+  if(!title || !date) { toast('⚠️ Title and date are required.'); return; }
+  state.volunteers.push({ id: Date.now(), title, date, loc, slots, role, desc, signups: [] });
+  ['v-title','v-loc','v-desc'].forEach(id => document.getElementById(id).value = '');
+  closeModal('modal-vol-create');
+  renderVolunteers();
+  refreshDashboard();
+  toast('🙋 Volunteer slot created!');
+}
+
+function renderVolunteers() {
+  const el = document.getElementById('vol-list');
+  if(state.volunteers.length === 0) { el.innerHTML = '<div class="empty">No volunteer opportunities yet. Create one!</div>'; return; }
+  el.innerHTML = state.volunteers.map(v => {
+    const open = v.slots - v.signups.length;
+    const dt = new Date(v.date);
+    const avatars = v.signups.map(s => `<div class="avatar">${s.name.split(' ').map(w=>w[0]).join('').substring(0,2)}</div>`).join('');
+    return `<div class="card" style="margin-bottom:1.2rem">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <div class="card-title" style="margin-bottom:.3rem">🙋 ${v.title}</div>
+          <div style="font-size:.85rem;color:#666">📅 ${dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} at ${dt.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</div>
+          ${v.loc ? `<div style="font-size:.85rem;color:#666">📍 ${v.loc}</div>` : ''}
+          <div style="margin-top:.4rem"><span class="tag tag-blue">${v.role}</span> <span class="tag ${open>0?'tag-green':'tag-pink'}">${open > 0 ? open+' spots open' : 'Full'}</span></div>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-shrink:0">
+          ${open > 0 ? `<button class="btn btn-green btn-sm" onclick="openSignup(${v.id})">Sign Up</button>` : '<span class="tag tag-pink" style="padding:.35rem .85rem">Full</span>'}
+          <button class="btn btn-danger btn-sm" onclick="deleteVol(${v.id})">✕</button>
+        </div>
+      </div>
+      ${v.desc ? `<p style="margin-top:.7rem;font-size:.85rem;color:#666">${v.desc}</p>` : ''}
+      ${v.signups.length > 0 ? `<hr><div style="font-size:.82rem;font-weight:600;color:var(--green);margin-bottom:.4rem">Signed Up:</div><div style="display:flex;gap:.4rem;flex-wrap:wrap">${v.signups.map(s=>`<span class="tag tag-green">${s.name} (${s.role})</span>`).join('')}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function openSignup(id) {
+  state.currentVolId = id;
+  const v = state.volunteers.find(x => x.id === id);
+  document.getElementById('signup-desc').textContent = v.title + ' · ' + new Date(v.date).toLocaleDateString();
+  document.getElementById('signup-name').value = '';
+  document.getElementById('signup-role').value = '';
+  openModal('modal-signup');
+}
+
+function confirmSignup() {
+  const name = document.getElementById('signup-name').value.trim();
+  const role = document.getElementById('signup-role').value.trim() || 'Volunteer';
+  if(!name) { toast('⚠️ Please enter your name.'); return; }
+  const v = state.volunteers.find(x => x.id === state.currentVolId);
+  if(v && v.signups.length < v.slots) {
+    v.signups.push({ name, role });
+    closeModal('modal-signup');
+    renderVolunteers();
+    refreshDashboard();
+    toast('✅ You\'re signed up!');
+  }
+}
+
+function deleteVol(id) {
+  state.volunteers = state.volunteers.filter(v => v.id !== id);
+  renderVolunteers();
+  refreshDashboard();
+  toast('Slot removed.');
+}
+
+// ── MEETINGS ──
+function saveMeeting() {
+  const title = document.getElementById('m-title').value.trim();
+  const date = document.getElementById('m-date').value;
+  const loc = document.getElementById('m-loc').value.trim();
+  const goals = document.getElementById('m-goals').value.trim();
+  const activities = document.getElementById('m-activities').value.trim();
+  const bring = document.getElementById('m-bring').value.trim();
+  if(!title || !date) { toast('⚠️ Title and date required.'); return; }
+  state.meetings.push({ id: Date.now(), title, date, loc, goals: goals ? goals.split(',').map(s=>s.trim()).filter(Boolean) : [], activities, bring });
+  ['m-title','m-loc','m-goals','m-activities','m-bring'].forEach(id => document.getElementById(id).value = '');
+  closeModal('modal-meeting');
+  renderMeetings();
+  refreshDashboard();
+  toast('📅 Meeting planned!');
+}
+
+function renderMeetings() {
+  const el = document.getElementById('meeting-list');
+  if(state.meetings.length === 0) { el.innerHTML = '<div class="empty">No meetings planned yet.</div>'; return; }
+  const sorted = [...state.meetings].sort((a,b) => new Date(a.date) - new Date(b.date));
+  el.innerHTML = sorted.map(m => {
+    const dt = new Date(m.date);
+    const isPast = dt < new Date();
+    const totalMin = m.agenda ? m.agenda.reduce((a,ag) => a + ag.duration, 0) : 0;
+    const agendaHtml = m.agenda ? `
+      <div class="agenda-panel" id="agenda-${m.id}" style="display:none;margin-top:1rem;border-top:2px solid var(--green-pale);padding-top:1rem">
+        <div style="font-size:.8rem;font-weight:700;color:var(--green);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.7rem">📋 Meeting Agenda · ${totalMin} min total</div>
+        <div class="agenda-timeline">
+          ${m.agenda.map((ag, i) => `
+            <div class="agenda-row">
+              <div class="agenda-time">${ag.time}</div>
+              <div class="agenda-dot-col"><div class="agenda-dot"></div>${i < m.agenda.length-1 ? '<div class="agenda-line"></div>' : ''}</div>
+              <div class="agenda-content">
+                <div class="agenda-item-title">${ag.item} <span class="agenda-dur">${ag.duration} min</span></div>
+                <div class="agenda-item-detail">${ag.detail}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>` : '';
+    return `<div class="meeting-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.5rem">
+        <div>
+          <div class="m-date">${dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} at ${dt.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}</div>
+          <div class="m-title">${m.title}</div>
+          ${m.loc ? `<div style="font-size:.82rem;color:#888">📍 ${m.loc}</div>` : ''}
+        </div>
+        <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
+          <span class="tag ${isPast?'tag-pink':'tag-green'}">${isPast?'Past':'Upcoming'}</span>
+          ${m.agenda ? `<button class="btn btn-outline btn-sm" onclick="toggleAgenda(${m.id}, this)">📋 Agenda</button>` : ''}
+          <button class="btn btn-danger btn-sm" onclick="deleteMeeting(${m.id})">✕</button>
+        </div>
+      </div>
+      ${m.goals.length > 0 ? `<div class="m-goals"><div style="font-size:.78rem;font-weight:600;color:var(--green);margin-bottom:.2rem">🏅 Learning Goals:</div>${m.goals.map(g=>`<span class="goal-chip">${g}</span>`).join('')}</div>` : ''}
+      ${m.bring ? `<div style="margin-top:.5rem;font-size:.83rem;color:#888">🎒 Bring: ${m.bring}</div>` : ''}
+      ${agendaHtml}
+    </div>`;
+  }).join('');
+}
+
+function deleteMeeting(id) {
+  state.meetings = state.meetings.filter(m => m.id !== id);
+  renderMeetings();
+  refreshDashboard();
+  toast('Meeting removed.');
+}
+
+function toggleAgenda(id, btn) {
+  const panel = document.getElementById('agenda-' + id);
+  const open = panel.style.display === 'block';
+  panel.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '📋 Agenda' : '📋 Hide';
+}
+
+// ── ANNOUNCEMENTS ──
+function postAnnounce() {
+  const from = document.getElementById('a-from').value.trim();
+  const title = document.getElementById('a-title').value.trim();
+  const body = document.getElementById('a-body').value.trim();
+  const cat = document.getElementById('a-cat').value;
+  if(!title || !body) { toast('⚠️ Title and message required.'); return; }
+  state.announcements.unshift({ id: Date.now(), from: from || 'Troop Leader', title, body, cat, date: new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) });
+  ['a-from','a-title','a-body'].forEach(id => document.getElementById(id).value = '');
+  closeModal('modal-announce');
+  renderAnnouncements();
+  refreshDashboard();
+  toast('📢 Announcement posted!');
+}
+
+function renderAnnouncements() {
+  const el = document.getElementById('announce-list');
+  if(state.announcements.length === 0) { el.innerHTML = '<div class="empty">No announcements yet.</div>'; return; }
+  el.innerHTML = state.announcements.map(a => `
+    <div class="announce-card">
+      <div class="a-meta">${a.cat} · ${a.date} · Posted by ${a.from}
+        <button onclick="deleteAnnounce(${a.id})" style="background:none;border:none;cursor:pointer;color:#ccc;font-size:.85rem;float:right">✕</button>
+      </div>
+      <div class="a-title">${a.title}</div>
+      <div class="a-body">${a.body}</div>
+    </div>`).join('');
+}
+
+function deleteAnnounce(id) {
+  state.announcements = state.announcements.filter(a => a.id !== id);
+  renderAnnouncements();
+  refreshDashboard();
+  toast('Announcement removed.');
+}
+
+// ── DASHBOARD REFRESH ──
+function refreshDashboard() {
+  const total = state.sales.reduce((a,s) => a+s.total, 0);
+  const pct = Math.min(100, Math.round(total / state.goal * 100));
+  document.getElementById('dash-sales').textContent = '$' + total.toLocaleString();
+  document.getElementById('dash-goal-pct').textContent = pct + '%';
+  document.getElementById('dash-prog-lbl').textContent = `$${total.toLocaleString()} / $${state.goal.toLocaleString()}`;
+  document.getElementById('dash-prog-fill').style.width = pct + '%';
+
+  const filled = state.volunteers.reduce((a,v) => a + v.signups.length, 0);
+  document.getElementById('dash-volunteers').textContent = filled;
+  document.getElementById('dash-meetings').textContent = state.meetings.filter(m => new Date(m.date) >= new Date()).length;
+
+  // Next meeting
+  const next = [...state.meetings].filter(m => new Date(m.date) >= new Date()).sort((a,b) => new Date(a.date)-new Date(b.date))[0];
+  const nmEl = document.getElementById('dash-next-meeting');
+  if(next) {
+    const dt = new Date(next.date);
+    nmEl.innerHTML = `<div class="m-date" style="font-size:1.1rem">${dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</div>
+      <div style="font-weight:600;margin:.2rem 0">${next.title}</div>
+      ${next.loc?`<div style="font-size:.83rem;color:#888">📍 ${next.loc}</div>`:''}
+      ${next.goals.length>0?`<div style="margin-top:.5rem">${next.goals.map(g=>`<span class="goal-chip">${g}</span>`).join('')}</div>`:''}`;
+  } else { nmEl.innerHTML = '<div class="empty">No upcoming meetings.</div>'; }
+
+  // Latest announcement
+  const aEl = document.getElementById('dash-announce');
+  if(state.announcements.length > 0) {
+    const a = state.announcements[0];
+    aEl.innerHTML = `<div class="announce-card"><div class="a-meta">${a.cat} · ${a.date}</div><div class="a-title">${a.title}</div><div class="a-body">${a.body}</div></div>`;
+  } else { aEl.innerHTML = '<div class="empty">No announcements yet.</div>'; }
+
+  // Open volunteer slots
+  const openVols = state.volunteers.filter(v => v.signups.length < v.slots);
+  const dvEl = document.getElementById('dash-volunteer');
+  if(openVols.length > 0) {
+    dvEl.innerHTML = openVols.slice(0,3).map(v => `
+      <div class="vol-slot">
+        <div class="slot-info"><strong>${v.title}</strong><small>${v.slots - v.signups.length} spots open</small></div>
+        <button class="btn btn-green btn-sm" onclick="showTab('volunteer')">View</button>
+      </div>`).join('');
+  } else { dvEl.innerHTML = '<div class="empty">No open slots right now.</div>'; }
+}
+
+// ── SEED SAMPLE DATA ──
+function seedData() {
+  state.announcements.push({
+    id: 1, from: 'Leader Ms. Rivera', title: '🍪 Cookie Season Kickoff!',
+    body: 'Cookie season starts this Saturday! Pick up your order forms at the meeting. Let\'s have our best year yet, scouts!',
+    cat: '🍪 Fundraising', date: 'Mar 7, 2026'
+  });
+  state.volunteers.push({
+    id: 2, title: 'Cookie Booth at Publix', date: '2026-03-14T10:00',
+    loc: 'Publix on Peachtree', slots: 3, role: 'Parent Helper', desc: 'Help set up and run our cookie booth. Wear your vest!',
+    signups: [{ name: 'Sarah Kim', role: 'Parent' }]
+  });
+  state.meetings.push({
+    id: 3, title: 'Cookie Entrepreneur Badge', date: '2026-03-15T14:00',
+    loc: 'St. Mark\'s Community Room',
+    goals: ['Cookie Entrepreneur', 'Money Management'],
+    activities: 'Learn about goal-setting, practice sales pitches, count change activity.',
+    bring: 'Calculator, pencils, order forms'
+  });
+
+  // ── 10 PLANNED MEETINGS: August–December 2026 ──
+  const planned = [
+    {
+      id: 101, title: 'Welcome Back & Troop Kickoff', date: '2026-08-08T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['Getting to Know You', 'Troop Goal Setting'],
+      activities: 'Icebreaker games, set troop goals for the year, decorate troop journal covers, discuss badge roadmap.',
+      bring: 'Notebook, markers, enthusiasm!',
+      agenda: [
+        { time: '2:00', duration: 10, item: 'Welcome & Opening Ceremony', detail: 'Pledge, Girl Scout Promise, and sing a troop song together.' },
+        { time: '2:10', duration: 15, item: 'Icebreaker: "Two Truths & a Scout"', detail: 'Each scout shares two truths and one fib — troop guesses the fib. Great for new members!' },
+        { time: '2:25', duration: 20, item: 'Troop Journal Decorating', detail: 'Scouts personalize their troop journal covers with stickers, markers, and their name. Journals used all year.' },
+        { time: '2:45', duration: 20, item: 'Goal-Setting Workshop', detail: 'Introduce the year\'s badge roadmap. Each scout writes 3 personal goals on a "wish leaf" to keep in their journal.' },
+        { time: '3:05', duration: 15, item: 'Troop Norms & Group Agreement', detail: 'Create shared troop rules together — kindness, inclusion, listening. Post on troop bulletin board.' },
+        { time: '3:20', duration: 10, item: 'Snack & Announcements', detail: 'Share upcoming dates, cookie season preview, and volunteer opportunities.' },
+        { time: '3:30', duration: 5,  item: 'Closing Ceremony', detail: 'Friendship squeeze, closing promise, and dismissal.' },
+      ]
+    },
+    {
+      id: 102, title: 'First Aid & Safety Badge', date: '2026-08-22T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['First Aid', 'Safety Away from Home'],
+      activities: 'Learn basic first aid, practice bandaging, create a personal safety plan, discuss 911 and emergency contacts.',
+      bring: 'Pencils, completed safety worksheet (sent home)',
+      agenda: [
+        { time: '2:00', duration: 5,  item: 'Opening & Check-In', detail: 'Promise, law, and quick mood check-in circle.' },
+        { time: '2:05', duration: 15, item: 'When to Call 911', detail: 'Interactive scenarios — scouts vote on whether to call 911. Discuss what information to give a dispatcher.' },
+        { time: '2:20', duration: 20, item: 'Basic First Aid Stations', detail: 'Rotate through 3 stations: (1) treating cuts & scrapes, (2) burns & insect stings, (3) choking awareness.' },
+        { time: '2:40', duration: 15, item: 'Bandaging Practice', detail: 'Pair up! Practice wrapping a wrist, elbow, and knee using gauze. Leaders demonstrate first.' },
+        { time: '2:55', duration: 15, item: 'Personal Safety Plan', detail: 'Scouts fill out their safety card: home address, two trusted adults, family code word, and meeting spot.' },
+        { time: '3:10', duration: 10, item: 'Snack & Q&A', detail: 'Open questions about safety situations. Leaders clarify any confusion.' },
+        { time: '3:20', duration: 10, item: 'Badge Requirement Review', detail: 'Go over what each scout still needs to complete for the badge. Assign take-home step.' },
+        { time: '3:30', duration: 5,  item: 'Closing Ceremony', detail: 'Friendship squeeze and dismissal.' },
+      ]
+    },
+    {
+      id: 103, title: 'Nature Hike & Naturalist Badge', date: '2026-09-05T09:00',
+      loc: 'Chattahoochee River National Recreation Area',
+      goals: ['Naturalist', 'Eco Learner'],
+      activities: 'Guided nature walk, leaf & rock identification, bird watching, journal observations, litter pickup.',
+      bring: 'Water bottle, sunscreen, bug spray, closed-toe shoes, journal',
+      agenda: [
+        { time: '9:00', duration: 10, item: 'Arrival & Safety Briefing', detail: 'Buddy system rules, trail etiquette, "leave no trace" principles, and sunscreen check.' },
+        { time: '9:10', duration: 20, item: 'Nature Journals: Observation Start', detail: 'Each scout draws one thing they notice before hiking. Practice using all five senses to describe it.' },
+        { time: '9:30', duration: 45, item: 'Guided Nature Hike', detail: 'Walk the 1.5-mile loop. Leaders point out local plants, insects, birds, and fungi. Scouts collect 3 natural items (leaves, rocks, etc.) to sketch.' },
+        { time: '10:15', duration: 20, item: 'Identification Station', detail: 'Use field guides to identify the items collected. Label sketches in journals with common and scientific names.' },
+        { time: '10:35', duration: 15, item: 'Bird Watching & Tally', detail: 'Sit quietly for 10 minutes. Each scout tallies birds seen or heard. Share results as a group.' },
+        { time: '10:50', duration: 15, item: 'Troop Litter Cleanup', detail: 'Each scout fills one small bag with trail litter. Debrief on how trash harms wildlife.' },
+        { time: '11:05', duration: 15, item: 'Snack & Nature Reflection', detail: 'Enjoy a snack together. Each scout shares their favorite discovery of the morning.' },
+        { time: '11:20', duration: 10, item: 'Closing & Departure', detail: 'Closing promise, buddy headcount, and return to cars.' },
+      ]
+    },
+    {
+      id: 104, title: 'STEM: Coding & Robotics', date: '2026-09-19T14:00',
+      loc: 'Public Library — Maker Space',
+      goals: ['Digital Leadership', 'STEM'],
+      activities: 'Intro to block coding on Scratch, mini robotics challenge with Ozobots, pair programming activity.',
+      bring: 'Charged tablet or laptop if you have one',
+      agenda: [
+        { time: '2:00', duration: 5,  item: 'Opening & Maker Space Rules', detail: 'Promise, introduce the space, handle-with-care rules for equipment.' },
+        { time: '2:05', duration: 15, item: 'What Is Coding? Mini Lesson', detail: 'Leaders explain algorithms with a fun "robot sandwich" unplugged activity — scouts give step-by-step instructions to make a PB&J.' },
+        { time: '2:20', duration: 25, item: 'Scratch Coding Challenge', detail: 'Scouts log into Scratch and complete a guided project: animate their initials or create a short story with at least 3 sprites and one loop.' },
+        { time: '2:45', duration: 25, item: 'Ozobot Robotics Challenge', detail: 'Pairs draw color-coded paths for Ozobots to follow. Challenge: guide the robot through a maze drawn on paper!' },
+        { time: '3:10', duration: 10, item: 'Share & Celebrate', detail: 'Each pair shows their Scratch project or Ozobot path. Troop applauds every creation.' },
+        { time: '3:20', duration: 10, item: 'Snack & STEM Careers Chat', detail: 'Discuss what jobs use coding. Do you know any women in tech? Leaders share examples.' },
+        { time: '3:30', duration: 5,  item: 'Closing Ceremony', detail: 'Friendship squeeze and dismissal.' },
+      ]
+    },
+    {
+      id: 105, title: 'Cookie Entrepreneur Planning', date: '2026-10-03T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['Cookie Entrepreneur', 'Financial Literacy'],
+      activities: 'Set individual cookie goals, learn pitch techniques, design booth displays, practice making change.',
+      bring: 'Calculator, order forms, pencils',
+      agenda: [
+        { time: '2:00', duration: 5,  item: 'Opening & Cookie Season Kickoff Hype!', detail: 'Promise, then leaders share last year\'s troop totals and reveal this year\'s troop goal.' },
+        { time: '2:05', duration: 15, item: 'Goal Setting: My Cookie Dream', detail: 'Each scout sets personal box goals and decides what the money will go toward (camp, badge supplies, troop trips).' },
+        { time: '2:20', duration: 20, item: 'The Perfect Pitch', detail: 'Learn the 3-part pitch: greet, ask, thank. Practice in pairs, then perform for the group. Coaches give one compliment + one tip.' },
+        { time: '2:40', duration: 15, item: 'Booth Design Challenge', detail: 'Small groups design a cookie booth display using poster boards. What signage, decorations, and layout draws customers in?' },
+        { time: '2:55', duration: 15, item: 'Making Change Activity', detail: 'Leaders act as "customers." Scouts practice calculating totals and making correct change using play money.' },
+        { time: '3:10', duration: 10, item: 'Cookie Varieties & Order Forms', detail: 'Review each cookie type, price per box, and how to fill out order forms correctly. Take home extras.' },
+        { time: '3:20', duration: 10, item: 'Snack & Q&A', detail: 'Answer questions, assign booth sign-up sheet, preview next steps.' },
+        { time: '3:30', duration: 5,  item: 'Closing Ceremony', detail: 'Friendship squeeze and dismissal.' },
+      ]
+    },
+    {
+      id: 106, title: 'Community Service Day', date: '2026-10-17T09:00',
+      loc: 'Local Food Bank — 740 W Peachtree St',
+      goals: ['Community Service', 'Caring & Sharing'],
+      activities: 'Sort and pack food donations, write encouragement cards for families, debrief on community impact.',
+      bring: 'Comfortable clothes, closed-toe shoes, water bottle',
+      agenda: [
+        { time: '9:00', duration: 10, item: 'Arrival, Check-In & Orientation', detail: 'Food bank staff welcome the troop, explain safety rules, and share how many families they serve each week.' },
+        { time: '9:10', duration: 10, item: 'Food Bank Mission Video & Q&A', detail: 'Short video on hunger in our community. Scouts ask at least one question of the staff.' },
+        { time: '9:20', duration: 60, item: 'Volunteer Work: Sorting & Packing', detail: 'Scouts sort donated items by category, check expiration dates, and pack family boxes. Leaders rotate alongside scouts.' },
+        { time: '10:20', duration: 20, item: 'Encouragement Card Writing', detail: 'Scouts write and decorate handwritten cards to be placed in packed boxes. Theme: "You are not alone."' },
+        { time: '10:40', duration: 15, item: 'Impact Debrief Circle', detail: 'Sit in a circle. Each scout shares: one thing that surprised them, and one thing they\'re grateful for today.' },
+        { time: '10:55', duration: 10, item: 'Thank-You to Staff & Snack', detail: 'Scouts thank food bank staff personally. Enjoy a light snack before departure.' },
+        { time: '11:05', duration: 10, item: 'Closing Ceremony & Dismissal', detail: 'Friendship squeeze, closing promise, and group photo in front of the food bank!' },
+      ]
+    },
+    {
+      id: 107, title: 'Art Explorer Badge', date: '2026-11-07T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['Art Explorer', 'Creative Expression'],
+      activities: 'Watercolor painting, collage-making with nature materials, gallery walk & peer appreciation.',
+      bring: 'Old shirt or apron, any nature items (leaves, seeds, etc.)',
+      agenda: [
+        { time: '2:00', duration: 5,  item: 'Opening & Art Room Setup', detail: 'Promise, cover tables, put on aprons, set out supplies. Leaders explain today\'s three art stations.' },
+        { time: '2:05', duration: 10, item: 'Art Warm-Up: Blind Contour Drawing', detail: 'Scouts draw their hand without looking at the paper. Share and laugh! Builds observation skills.' },
+        { time: '2:15', duration: 25, item: 'Station 1: Watercolor Landscapes', detail: 'Paint a landscape using wet-on-wet technique. Leaders demonstrate blending and horizon line placement.' },
+        { time: '2:40', duration: 20, item: 'Station 2: Nature Collage', detail: 'Using collected leaves, seeds, and pressed flowers, create a textured collage on cardstock. Label items.' },
+        { time: '3:00', duration: 15, item: 'Gallery Walk & Appreciation Cards', detail: 'Display all artwork on tables. Scouts walk around and leave a sticky-note compliment on 3 pieces (not their own).' },
+        { time: '3:15', duration: 10, item: 'Art History Moment', detail: 'Leaders share 2-3 famous women artists (Frida Kahlo, Georgia O\'Keeffe, Faith Ringgold). Discussion: what makes art meaningful?' },
+        { time: '3:25', duration: 5,  item: 'Snack & Cleanup', detail: 'Pack up artwork to take home. Wipe tables and dispose of supplies properly.' },
+        { time: '3:30', duration: 5,  item: 'Closing Ceremony', detail: 'Friendship squeeze and dismissal.' },
+      ]
+    },
+    {
+      id: 108, title: 'Cooking & Nutrition Badge', date: '2026-11-21T13:00',
+      loc: 'St. Mark\'s Church Kitchen',
+      goals: ['Cook', 'Eating for You'],
+      activities: 'Make healthy snacks (trail mix, fruit kabobs, veggie wraps), learn food safety & nutrition labels.',
+      bring: 'Apron, hair tie, any food allergies noted on permission slip',
+      agenda: [
+        { time: '1:00', duration: 10, item: 'Opening & Kitchen Safety Rules', detail: 'Promise, hand-washing demonstration, fire safety, knife safety basics, and allergy check.' },
+        { time: '1:10', duration: 15, item: 'Nutrition Label Detective', detail: 'Scouts compare 3 snack labels (chips, granola bar, fruit). Find: serving size, sugar, fiber. Vote on healthiest.' },
+        { time: '1:25', duration: 20, item: 'Recipe 1: Trail Mix Design', detail: 'Each scout designs their own trail mix from a selection of nuts, seeds, dried fruit, and chocolate chips. Calculate a rough nutrition estimate.' },
+        { time: '1:45', duration: 20, item: 'Recipe 2: Fruit Kabobs', detail: 'Scouts skewer a rainbow of fruit and drizzle with honey-lime dipping sauce they mix themselves.' },
+        { time: '2:05', duration: 20, item: 'Recipe 3: Veggie Hummus Wraps', detail: 'Spread hummus on a whole wheat tortilla, layer colorful veggies, roll and slice. Practice knife skills with safety guidance.' },
+        { time: '2:25', duration: 15, item: 'Taste Test & Chef\'s Table', detail: 'Everyone tries all three recipes. Scouts rate each dish and share one ingredient they\'d change.' },
+        { time: '2:40', duration: 15, item: 'Kitchen Cleanup', detail: 'Scouts wash, dry, and put away dishes and wipe down surfaces — a real-life skill!' },
+        { time: '2:55', duration: 10, item: 'My Healthy Meal Plan', detail: 'Each scout plans one healthy meal for their family to try at home. Take-home worksheet.' },
+        { time: '3:05', duration: 10, item: 'Closing Ceremony & Dismissal', detail: 'Friendship squeeze, closing promise, take home trail mix bags!' },
+      ]
+    },
+    {
+      id: 109, title: 'Leadership & Public Speaking', date: '2026-12-05T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['Leadership', 'Public Speaking', 'Media Literacy'],
+      activities: '2-minute speeches on a topic scouts care about, constructive peer feedback, leadership style quiz.',
+      bring: 'Prepared 2-minute speech topic (assigned at last meeting)',
+      agenda: [
+        { time: '2:00', duration: 5,  item: 'Opening & Brave Space Agreement', detail: 'Remind scouts: "This is a brave space. We cheer each other on."' },
+        { time: '2:05', duration: 10, item: 'Warm-Up: 30-Second Intros', detail: 'Each scout has 30 seconds to introduce themselves as if meeting a new friend. Focus on eye contact and voice projection.' },
+        { time: '2:15', duration: 15, item: 'Leadership Style Quiz', detail: 'Short quiz to discover each scout\'s natural leadership style (Visionary, Helper, Organizer, Encourager). Discuss results.' },
+        { time: '2:30', duration: 35, item: 'Speeches: Topics We Care About', detail: 'Each scout delivers their 2-minute prepared speech. After each, audience gives one piece of "glows & grows" feedback.' },
+        { time: '3:05', duration: 15, item: 'Media Literacy: Spot the Spin', detail: 'Compare two short news clips on the same story. What\'s different? Discuss how to be a smart media consumer.' },
+        { time: '3:20', duration: 10, item: 'Leadership in Action Planning', detail: 'Each scout identifies one way they\'ll lead before the next meeting (at school, home, or in the community).' },
+        { time: '3:30', duration: 5,  item: 'Snack, Closing & Preview', detail: 'Closing promise, preview the Winter Celebration. Remind scouts about the potluck dish sign-up.' },
+      ]
+    },
+    {
+      id: 110, title: 'Winter Celebration & Badge Ceremony', date: '2026-12-19T14:00',
+      loc: 'Community Center, Room B',
+      goals: ['Year in Review', 'Recognitions'],
+      activities: 'Badge & patch ceremony, gratitude cards for troop helpers, holiday craft, troop slideshow, goal-setting for 2027.',
+      bring: 'A dish to share for our potluck! Sign-up sheet coming soon.',
+      agenda: [
+        { time: '2:00', duration: 10, item: 'Welcome & Year-in-Review Slideshow', detail: 'Leaders play a photo slideshow of all 10 meetings. Scouts react and share their favorite memory.' },
+        { time: '2:10', duration: 25, item: '🏅 Badge & Patch Ceremony', detail: 'Leaders call each scout forward to receive earned badges and patches. Troop applauds each recipient. Parents invited for this portion.' },
+        { time: '2:35', duration: 15, item: 'Gratitude Card Making', detail: 'Scouts write heartfelt thank-you cards for troop helpers, parent volunteers, and guest speakers from the year.' },
+        { time: '2:50', duration: 20, item: 'Holiday Craft: Ornament Decorating', detail: 'Decorate a clear ornament with ribbon, glitter, and a written wish for the new year inside.' },
+        { time: '3:10', duration: 20, item: 'Potluck Celebration!', detail: 'Enjoy dishes brought by scouts and families. Leaders share a special troop dessert.' },
+        { time: '3:30', duration: 10, item: 'Goal Setting for 2027', detail: 'Each scout writes one goal for next year on a star card to display on the troop vision board.' },
+        { time: '3:40', duration: 10, item: 'Leader & Parent Thank-Yous', detail: 'Scouts present cards to leaders and volunteers. Optional group hug.' },
+        { time: '3:50', duration: 10, item: 'Closing Ceremony & Group Photo', detail: 'Final friendship squeeze of the year, closing promise, and a big troop photo. Happy New Year, scouts! 🎉' },
+      ]
+    },
+  ];
+  planned.forEach(m => state.meetings.push(m));
+}
+
+seedData();
+renderFundraising();
+renderVolunteers();
+renderMeetings();
+renderAnnouncements();
+refreshDashboard();
+</script>
+</body>
+</html>
